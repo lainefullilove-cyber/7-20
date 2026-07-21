@@ -1,0 +1,60 @@
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main()
+{
+    
+    string phrase1 = "";
+    string phrase2 = "";
+
+    int index1 = 0;
+    int index2 = 0;
+
+   
+    cout << "Welcome to the Phrase Comparison Program!" << endl;
+    cout << endl;
+
+    cout << "Enter the first phrase: ";
+    getline(cin, phrase1);
+
+
+    cout << "Enter the second phrase: ";
+    getline(cin, phrase2);
+
+
+    if (phrase1 == phrase2)
+    {
+        cout << "Both phrases match" << endl;
+    }
+    else
+    {
+       
+        index1 = phrase2.find(phrase1);
+
+
+        index2 = phrase1.find(phrase2);
+
+        if (index1 != string::npos)
+        {
+            cout << "Phrase one is found within phrase two" << endl;
+            cout << phrase2.substr(index1) << endl;
+        }
+        else if (index2 != string::npos)
+        {
+            cout << "Phrase two is found within phrase one" << endl;
+            cout << phrase1.substr(index2) << endl;
+        }
+        else
+        {
+            cout << "No matches" << endl;
+        }
+    }
+
+    cout << endl;
+    cout << "Thank you for using my program!" << endl;
+
+    return 0;
+}
